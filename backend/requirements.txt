@@ -1,0 +1,26 @@
+fastapi
+uvicorn
+sqlalchemy
+argon2-cffi
+python-dotenv
+python-multipart
+httpx
+reportlab
+qrcode[pil]
+pytest
+google-genai
+openai
+faster-whisper
+
+tzdata; platform_system == "Windows"
+pypdf
+rapidocr
+onnxruntime
+python-bidi
+PyJWT[crypto]
+
+# Direct application imports supplied transitively before the submission audit
+starlette
+pydantic
+Pillow
+numpy

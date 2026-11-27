@@ -1,0 +1,48 @@
+# Local secrets and signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.jks
+credentials*.json
+secrets/
+
+# Local databases, uploads, private exports and backups
+*.db
+*.db-*
+*.db.*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+uploads/
+exports/
+backups/
+private/
+data/
+
+# Dependencies, generated builds and local verification artifacts
+.venv/
+.runtime/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+coverage/
+playwright-report/
+test-results/
+*.log
+*.zip
+*-setup.exe
+
+# System and editor files
+.DS_Store
+Thumbs.db
