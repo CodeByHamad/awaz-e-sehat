@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session
 from . import fitness
 from .account_auth import app_origin, router as account_router
 from .documents import router as document_router
+from .deployment import production, railway_origin, secure_cookies
 from .cycle import cycle_context, cycle_alert, local_day, latest as latest_wellness, router as wellness_router
 from .assessment import FLAGS, assess
 from .ai_provider import configured
@@ -36,17 +37,17 @@ from .store import hash_token, owns, passwords, require_user, seed, session, sig
 
 
 def allowed_origins():
-    default = "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000"
+    default = railway_origin() or "http://localhost:5173,http://127.0.0.1:5173,http://127.0.0.1:8000"
     return {value.strip() for value in os.getenv("ALLOWED_ORIGINS", default).split(",") if value.strip()}
 
 
 def validate_production():
-    if os.getenv("APP_ENV", "").lower() != "production":
+    if not production():
         return
     origin = app_origin()
     if not origin.startswith("https://") or origin not in allowed_origins():
         raise RuntimeError("Production requires an HTTPS PUBLIC_APP_URL included in ALLOWED_ORIGINS.")
-    if os.getenv("COOKIE_SECURE", "").lower() != "true":
+    if not secure_cookies():
         raise RuntimeError("Production requires COOKIE_SECURE=true.")
     if not (Path(__file__).resolve().parents[2] / "frontend/dist/index.html").is_file():
         raise RuntimeError("Build the frontend before starting production.")
@@ -61,7 +62,8 @@ async def lifespan(_):
     yield
 
 
-app = FastAPI(title="SehatPulse AI API", version="1.0", lifespan=lifespan)
+app = FastAPI(title="SehatPulse AI API", version="1.0", lifespan=lifespan,
+              openapi_url=None if production() else "/openapi.json")
 api = APIRouter(prefix="/api/v1")
 DB = Annotated[Session, Depends(session)]
 attempts = defaultdict(deque)
@@ -620,7 +622,7 @@ def active_shares(profile_id: int, request: Request, db: DB):
 @api.get("/sharing/qr/{token}")
 def share_qr(token: str, request: Request, db: DB):
     get_share(db, token)
-    base = (os.getenv("PUBLIC_APP_URL") or str(request.base_url)).rstrip("/")
+    base = (app_origin() or str(request.base_url)).rstrip("/")
     output = io.BytesIO()
     qrcode.make(f"{base}/#share={token}").save(output, format="PNG")
     return Response(output.getvalue(), media_type="image/png")

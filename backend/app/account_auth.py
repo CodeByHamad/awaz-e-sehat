@@ -24,6 +24,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from .deployment import railway_origin
 from .store import (FederatedAttempt, FederatedIdentity, Login, PasswordReset, Profile, User, current,
                     hash_token, passwords, session, sign_in)
 
@@ -45,7 +46,7 @@ EMAIL = r"^[^@\s]+@[^@\s]+\.[^@\s]+$"
 
 
 def app_origin():
-    value = os.getenv("PUBLIC_APP_URL", "").rstrip("/")
+    value = (os.getenv("PUBLIC_APP_URL") or railway_origin()).rstrip("/")
     parsed = urlsplit(value)
     if parsed.scheme == "https" and parsed.hostname and not parsed.path and not parsed.query and not parsed.fragment and not parsed.username:
         return value

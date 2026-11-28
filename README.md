@@ -3,7 +3,7 @@
 Awaz-e-Sehat is an English and Urdu health information and recordkeeping prototype. It helps people organize symptom reports, bring useful context to a care visit, and keep track of what happens afterward. The interface accommodates desktop and mobile screens, and the consultation recognizes selected English, Urdu, and Roman Urdu symptom phrases.
 
 **Submission status**  
-[Source repository](https://github.com/CodeByHamad/awaz-e-sehat) · [Live HTTPS hackathon demo](https://shannon-leasing-cruz-act.trycloudflare.com) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [Presentation deck](docs/Awaz-e-Sehat.pdf) · [Two-minute walkthrough script](DEMO_SCRIPT.md)
+[Source repository](https://github.com/CodeByHamad/awaz-e-sehat) · [Live HTTPS deployment](https://awaz-e-sehat-production.up.railway.app) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [Presentation deck](docs/Awaz-e-Sehat.pdf) · [Two-minute walkthrough script](DEMO_SCRIPT.md)
 
 The local development server runs at `http://127.0.0.1:8000`. Use fictional patient information in the public demo.
 
@@ -55,6 +55,8 @@ The repository-specific contributions are the consultation workflow that uses hi
 | Marham, OpenStreetMap, Private.coffee Overpass, GeoNames | Marham public provider pages, OpenStreetMap tiles and map attribution, an Overpass facility query, and a small Pakistan city coordinate list attributed to GeoNames. Google Maps/Search links open an external page on click. |
 | Google identity and Sign in with Apple | Optional OAuth/OpenID Connect authorization, code exchange and token key retrieval. Apple web login needs a registered HTTPS callback. |
 | Configured SMTP service | Sends password-reset mail over TLS when configured. The repository does not select a mail vendor. |
+| Railway | Hosts the public React and FastAPI application and terminates public HTTPS. |
+| jsDelivr | FastAPI's development Swagger UI and ReDoc pages load their frontend assets from this CDN. Production disables the documentation routes. |
 | RapidAI / PaddleOCR model distribution | RapidOCR loads packaged models and can fetch the Arabic-script recognition model from its upstream source. Documents are processed locally unless the user enables AI review. |
 | Optional local Faster-Whisper model | Transcribes consultation speech with a separately supplied CTranslate2 model. Model weights and their licenses are supplied by the operator. |
 
@@ -115,9 +117,9 @@ Copy [.env.example](.env.example) and edit your local copy. Use one SQLite datab
 
 ### Live hackathon deployment
 
-The public demo uses a free Cloudflare Quick Tunnel over HTTP/2. It forwards HTTPS requests to a separate FastAPI process on Windows at `127.0.0.1:8003`, where FastAPI serves both the built React frontend and API. This instance uses a fresh synthetic SQLite database, secure session cookies, and the exact public HTTPS origin. API documentation routes are hidden, upload size and frequency are limited, and credential-backed AI, search, social sign-in and email are disabled. Consultation and planning use the application's local rules.
+Railway serves the built React frontend and FastAPI API on the same HTTPS origin. The audit verified the landing page, `/health`, and `/ready`. The public deployment currently has shared demo accounts disabled. Register a disposable account with fictional information for a walkthrough. The public configuration endpoint reported model-backed AI, Google Places, grounded search, OCR configuration, and voice transcription unconfigured. Marham's Lahore dermatology lookup returned live listings.
 
-Keep the Windows host awake and online with the demo FastAPI and `cloudflared` processes running. Quick Tunnels are temporary and a new tunnel session generates a new hostname. After starting a replacement tunnel, set `PUBLIC_APP_URL` and `ALLOWED_ORIGINS` to the new HTTPS origin, confirm the demo still uses its separate synthetic database, verify `/ready` and the landing page, and update the links in this README and the submission form. [Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
+Set `APP_ENV=production`, `COOKIE_SECURE=true`, and both `PUBLIC_APP_URL` and `ALLOWED_ORIGINS` to `https://awaz-e-sehat-production.up.railway.app`. Use `/ready` for deployment health checks. The Dockerfile defaults to `sqlite:////data/sehatpulse.db`. The actual Railway volume mount and database path require dashboard or service-shell access to verify. `/ready` only shows that the running app can reach its database. Before touching storage, confirm the current path and mount, create and verify a consistent SQLite backup, rehearse restore on a separate service, and plan rollback. [Railway volumes](https://docs.railway.com/volumes)
 
 ### Production deployment
 
@@ -154,4 +156,4 @@ Records are tied to a signed-in profile and stored in SQLite. The application us
 
 ## Team and contributors
 
-Team name, contributor names, roles, and public repository owner must be supplied by the submitting team. The supplied source snapshot contained no earlier Git author metadata. No identities or contribution dates were inferred.
+The public repository is under `CodeByHamad`. The submitting team still needs to provide its official team name, approved contributor names and roles. Git author metadata identifies the snapshot import and later commits. It does not identify all contributors or establish when individual application features were developed.

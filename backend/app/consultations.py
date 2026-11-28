@@ -1,4 +1,3 @@
-import os
 import re
 import secrets
 import time
@@ -14,6 +13,7 @@ from sqlalchemy.orm import Session
 from .assessment import FLAGS, SYMPTOMS, assess, detected
 from .care import doctors, pdf_report
 from .consultation_medication import guidance, price_lookup, prioritize
+from .deployment import secure_cookies
 from .cycle import cycle_context
 from .patients import PKT, age_fields, age_on
 from .store import ConsultationDraft, Entry, current, entries, hash_token, owns, require_user, session, view
@@ -183,7 +183,7 @@ def start(body: Message, request: Request, response: Response, db: DB):
     if not profile:
         guest = request.cookies.get(COOKIE) or secrets.token_urlsafe(32)
         response.set_cookie(COOKIE, guest, max_age=TTL, httponly=True, samesite="strict", path="/api",
-                            secure=os.getenv("COOKIE_SECURE", "").lower() == "true")
+                            secure=secure_cookies())
     draft = ConsultationDraft(id=str(uuid4()), profile=profile.id if profile else None,
                               guest_key=hash_token(guest) if guest else None, expires=now+TTL, data=result)
     db.add(draft)

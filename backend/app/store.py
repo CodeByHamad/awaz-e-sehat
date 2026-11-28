@@ -9,6 +9,8 @@ from fastapi import HTTPException, Request
 from sqlalchemy import create_engine, event, ForeignKey, JSON, String, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, Session
 
+from .deployment import secure_cookies
+
 load_dotenv()
 engine = create_engine(os.getenv("DATABASE_URL", "sqlite:///./sehatpulse.db"))
 passwords = PasswordHasher()
@@ -131,7 +133,7 @@ def sign_in(db, user, response):
     db.add(Login(id=hash_token(raw), user_id=user.id, expires=int(time.time()) + 43200))
     db.commit()
     response.set_cookie("sehat_session", raw, max_age=43200, httponly=True,
-                        secure=os.getenv("COOKIE_SECURE", "false").lower() == "true",
+                        secure=secure_cookies(),
                         samesite="strict", path="/api")
 
 
