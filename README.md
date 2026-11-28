@@ -19,11 +19,15 @@ Patients can struggle to communicate symptoms across languages, find an appropri
 
 ## Application showcase
 
-Screenshots from the running application in guest mode. The consultation uses fictional symptoms.
+Screenshots from the running application using guest mode and a fictional patient profile.
 
 | Desktop overview | Guest consultation | Mobile overview |
 | --- | --- | --- |
 | <img src="docs/showcase/overview.png" width="360" alt="Awaz-e-Sehat desktop overview"> | <img src="docs/showcase/consultation.png" width="360" alt="Guest consultation with fictional symptoms"> | <img src="docs/showcase/mobile.png" width="160" alt="Awaz-e-Sehat mobile overview"> |
+
+| Weekly nutrition | Exercise planner | Documents |
+| --- | --- | --- |
+| <img src="docs/showcase/nutrition.png" width="280" alt="Weekly vegetarian meal plan for a fictional patient"> | <img src="docs/showcase/exercise.png" width="280" alt="Weekly exercise planner"> | <img src="docs/showcase/documents.png" width="280" alt="Document review and prescription tools"> |
 
 ## Implemented features
 
