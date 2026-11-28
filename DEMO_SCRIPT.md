@@ -1,4 +1,6 @@
-﻿# Awaz-e-Sehat walkthrough · 1 minute 55 seconds
+# Awaz-e-Sehat walkthrough · 1 minute 55 seconds
+
+The published submission video runs **1 minute 6 seconds**. This script is a separate rehearsal outline. [Official video release](https://github.com/CodeByHamad/awaz-e-sehat/releases/tag/hackathon-demo-video) | [Direct MP4 download](https://github.com/CodeByHamad/awaz-e-sehat/releases/download/hackathon-demo-video/Awaz-e-Sehat_Launch_Trailer.mp4)
 
 Open the Railway deployment and sign in to a prepared fictional account. Rehearse with fictional records, and prepare the prescription rows manually if document OCR is unavailable. [Railway deployment](https://awaz-e-sehat-production.up.railway.app)
 

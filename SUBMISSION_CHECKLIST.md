@@ -8,7 +8,7 @@
 - [x] Publish the complete source and submission assets in the [public GitHub repository](https://github.com/CodeByHamad/awaz-e-sehat) and link it in the README.
 - [x] Verify the Railway landing page, `/health`, and `/ready` over public HTTPS and record the URL in the README. [Railway deployment](https://awaz-e-sehat-production.up.railway.app)
 - [ ] Enter the live HTTPS URL in the competition submission form.
-- [ ] Record and upload a public or reviewer-accessible walkthrough of **two minutes or less**. Confirm final duration and permissions. Use [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
+- [x] Publish the **66-second** demo video and verify that the complete MP4 downloads without authentication. [Official video release](https://github.com/CodeByHamad/awaz-e-sehat/releases/tag/hackathon-demo-video)
 - [x] Prepare the presentation deck in PDF or PPTX format. [PDF deck](docs/Awaz-e-Sehat.pdf)
 
 ## Release checks
@@ -21,8 +21,9 @@
 - [x] Verify the Railway security patch. New sessions set `Secure` and `HttpOnly`, `/docs` and `/openapi.json` return 404, and both deployment probes still return HTTP 200.
 - [x] Verify eligible medication guidance, three live pharmacy price listings, and consultation-specific Marham results for a fictional adult consultation after the Railway security update.
 - [x] Review the publication-source text snapshot. A targeted pattern scan found no matching provider credentials, private-key markers, credential-bearing URLs or Pakistani national-ID-like strings among 57 text files. The database, runtime fixtures, private exports and local environment are excluded from publication. This does not establish that any original Git history is clean.
-- [ ] Confirm the Railway datastore path matches a mounted volume, verify the backup and restore procedure, and demonstrate persistence through a controlled deployment. Public readiness only verifies database connectivity.
+- [ ] Resolve the Railway persistence failure before relying on saved records. A synthetic account created and updated before the latest push returned 401 afterward. Verify the effective SQLite path and attached volume in Railway, take a consistent backup before any storage change, verify restore on a separate service, and repeat the controlled deployment test.
 - [ ] Inspect the original Git history with an approved secret scanner before publication. Scan all branches and tags. Rotate or revoke credentials if any are found, and remove exposure through the repository owner's approved process. Preserve authentic development provenance.
 - [ ] Test live integrations that will be demonstrated, including any configured AI, map, pharmacy, mail or social provider. Do not imply support beyond verified behavior.
-- [ ] Add the official team name and approved contributor names and roles. The public repository is under `CodeByHamad`.
+- [x] List the confirmed submission team members, Imran Hammad and Anika Khan, in the README.
+- [ ] Add the official team name and any confirmed individual roles when supplied.
 - [ ] Confirm the final video, deck, source link and live deployment link in the competition submission form.

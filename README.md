@@ -1,15 +1,29 @@
-# Awaz-e-Sehat | SehatPulse AI
+<div align="center">
+  <img src="frontend/public/icon-192.png" width="96" height="96" alt="Awaz-e-Sehat app logo">
+  <h1>Awaz-e-Sehat · SehatPulse AI</h1>
+  <p lang="ur" dir="rtl"><strong>آوازِ صحت</strong></p>
+  <p>Guided symptom intake, care navigation, and personal health records in English and Urdu.</p>
+  <p>
+    <img alt="React" src="https://img.shields.io/badge/frontend-React-087EA4">
+    <img alt="FastAPI" src="https://img.shields.io/badge/backend-FastAPI-007D73">
+    <img alt="SQLite" src="https://img.shields.io/badge/database-SQLite-225B78">
+    <img alt="Railway" src="https://img.shields.io/badge/hosting-Railway-25233A">
+  </p>
+  <p><strong><a href="https://awaz-e-sehat-production.up.railway.app">Live Demo</a> · <a href="https://github.com/CodeByHamad/awaz-e-sehat/releases/tag/hackathon-demo-video">Watch Demo Video</a> · <a href="docs/Awaz-e-Sehat.pdf">Presentation</a></strong></p>
+  <p>The 66-second MP4 is available under Assets on the video release page.</p>
+</div>
 
-Awaz-e-Sehat is an English and Urdu health information and recordkeeping prototype. It helps people organize symptom reports, bring useful context to a care visit, and keep track of what happens afterward. The interface accommodates desktop and mobile screens, and the consultation recognizes selected English, Urdu, and Roman Urdu symptom phrases.
+## Problem and solution
 
-**Submission status**  
-[Source repository](https://github.com/CodeByHamad/awaz-e-sehat) · [Live HTTPS deployment](https://awaz-e-sehat-production.up.railway.app) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [Presentation deck](docs/Awaz-e-Sehat.pdf) · [Two-minute walkthrough script](DEMO_SCRIPT.md)
+Patients can struggle to communicate symptoms across languages, find an appropriate clinician, and keep track of prescriptions and follow-ups. Awaz-e-Sehat brings these tasks into a single profile. Its consultation recognises selected English, Urdu, and Roman Urdu symptom phrases and checks emergency rules before optional AI intake. This is a healthcare prototype. Use fictional information in the public demo.
 
-The local development server runs at `http://127.0.0.1:8000`. Use fictional patient information in the public demo.
+## Application showcase
 
-## Problem and approach
+Screenshots from the running application in guest mode. The consultation uses fictional symptoms.
 
-People may describe symptoms in different languages, consult someone without their previous records, or leave an appointment with a prescription they need to organize. This project combines guided intake, care navigation, medicine records, and follow-up tools in one profile-based workflow. Deterministic emergency rules run before optional AI intake, and AI results are constrained by schemas or existing catalogs where applicable.
+| Desktop overview | Guest consultation | Mobile overview |
+| --- | --- | --- |
+| <img src="docs/showcase/overview.png" width="360" alt="Awaz-e-Sehat desktop overview"> | <img src="docs/showcase/consultation.png" width="360" alt="Guest consultation with fictional symptoms"> | <img src="docs/showcase/mobile.png" width="160" alt="Awaz-e-Sehat mobile overview"> |
 
 ## Implemented features
 
@@ -29,21 +43,35 @@ People may describe symptoms in different languages, consult someone without the
 
 **Outside the current release.** Clinical validation, real clinician onboarding, verified prescriptions issued through the app, full Urdu localization, closed-app push notifications, and formal clinical security/compliance certification. There is no standalone acoustic cough-screening feature. Cough remains a text/voice symptom in consultation.
 
-## Architecture and original contributions
+## System architecture
 
-~~~text
-Browser (React + TypeScript, same-origin HTTP)
-  -> FastAPI routes (/api/v1)
-     -> Auth and profile ownership -> SQLAlchemy / SQLite
-     -> Consultation safety rules -> optional structured AI intake
-     -> OTC catalog and history -> optional pharmacy/doctor lookups
-     -> Document OCR / PDF extraction -> reviewed rows and dose reminders
-     -> Meal, exercise and cycle workflows -> stored profile and history
+~~~mermaid
+flowchart LR
+    Browser[React and TypeScript browser app] -->|Same-origin HTTPS| API[FastAPI on Railway]
+    API --> Auth[Session and profile access checks]
+    Auth --> Records[Profiles, history and wellness plans]
+    Records -->|SQLAlchemy| SQLite[(SQLite)]
+    Auth --> Documents[PDF and image review]
+    Documents -->|Confirmed prescriptions| Records
+    API --> Consultation[Consultation and emergency rules]
+    Consultation -->|Saved encounters| Records
+    Consultation -.->|Optional structured intake| Model[Configured AI provider]
+    Records -.->|Optional planning| Model
+    API --> Directory[Doctor and pharmacy lookup]
+    Directory --> Listings[Marham and pharmacy websites]
 ~~~
+
+## Innovation and provenance
 
 The repository-specific contributions are the consultation workflow that uses history and emergency rules, the safety-gated medicine and directory handoffs, structured prescription review and saved dose reminders, and the integration of cycle and fitness records with daily wellness tools. It combines existing libraries, provider APIs and models. The project did not train an original diagnostic or speech model. This repository's initial import represents the available source snapshot. Earlier Git history was unavailable in the workspace, so competition-window provenance has not been verified. The team must substantiate its work for November 16–28, 2026 with authentic evidence. [Submission checklist](SUBMISSION_CHECKLIST.md)
 
 ## External services and artifacts
+
+| Railway audit status | Integrations |
+| --- | --- |
+| Verified live | Marham doctor listings and supported pharmacy listings with published prices. |
+| Local workflows verified | Rule-based consultation, medication guidance, diet, exercise, Cycle Care, and typed document review. |
+| Optional, unavailable at audit | Gemini and other model-backed features, grounded search, Google Places, configured OCR and voice transcription, Google and Apple sign-in, and password-reset email. |
 
 | Service | Actual use and conditions |
 | --- | --- |
@@ -56,11 +84,16 @@ The repository-specific contributions are the consultation workflow that uses hi
 | Google identity and Sign in with Apple | Optional OAuth/OpenID Connect authorization, code exchange and token key retrieval. Apple web login needs a registered HTTPS callback. |
 | Configured SMTP service | Sends password-reset mail over TLS when configured. The repository does not select a mail vendor. |
 | Railway | Hosts the public React and FastAPI application and terminates public HTTPS. |
+| Shields.io | Renders static technology labels on this README. |
 | jsDelivr | FastAPI's development Swagger UI and ReDoc pages load their frontend assets from this CDN. Production disables the documentation routes. |
 | RapidAI / PaddleOCR model distribution | RapidOCR loads packaged models and can fetch the Arabic-script recognition model from its upstream source. Documents are processed locally unless the user enables AI review. |
 | Optional local Faster-Whisper model | Transcribes consultation speech with a separately supplied CTranslate2 model. Model weights and their licenses are supplied by the operator. |
 
 Provider names identify integrations and sources. They do not imply partnership or endorsement. API credentials and live service results were not supplied for this local verification.
+
+## Technology stack
+
+React and TypeScript run in the browser. FastAPI and SQLAlchemy provide the API and persistence layer. SQLite stores profiles and records. Vite builds the frontend, and Docker packages the frontend and API for deployment.
 
 ### Libraries and frameworks
 
@@ -137,6 +170,8 @@ The app creates missing database tables on startup. It does not perform schema m
 
 Verified in this Windows workspace with a disposable database: the production frontend bundle, 49 backend tests, both Chrome smoke suites, and local production-mode checks for readiness, origin validation and Secure session cookies. These checks did not use live provider credentials or a deployed container.
 
+The Railway audit separately verified health probes, the public wellness browser workflow, secure cookies, cross-account denial, and selected pharmacy and directory results. A synthetic account could not sign in after a later push. The Railway volume and backup procedure remain open verification items. [Submission checklist](SUBMISSION_CHECKLIST.md)
+
 ~~~powershell
 & .\.venv\Scripts\python.exe -m pytest -q
 Push-Location frontend
@@ -156,4 +191,7 @@ Records are tied to a signed-in profile and stored in SQLite. The application us
 
 ## Team and contributors
 
-The public repository is under `CodeByHamad`. The submitting team still needs to provide its official team name, approved contributor names and roles. Git author metadata identifies the snapshot import and later commits. It does not identify all contributors or establish when individual application features were developed.
+- **Imran Hammad**
+- **Anika Khan**
+
+The submitting team confirmed these names. The repository is hosted under [CodeByHamad](https://github.com/CodeByHamad). [Submission checklist](SUBMISSION_CHECKLIST.md) · [Demo rehearsal script](DEMO_SCRIPT.md)
