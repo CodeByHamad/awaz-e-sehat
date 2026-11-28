@@ -6,7 +6,8 @@
 - [x] Disclose OpenAI Codex and ChatGPT as development assistants.
 - [ ] Substantiate development of core logic, system integration and workflow during **November 16–28, 2026**. This snapshot contains no Git history. Use authentic commit history and any contemporaneous evidence. Do not change timestamps or reconstruct claims.
 - [x] Publish the complete source and submission assets in the [public GitHub repository](https://github.com/CodeByHamad/awaz-e-sehat) and link it in the README.
-- [ ] Deploy a working public HTTPS instance with a fresh synthetic database, run the smoke check on that host, and record the live URL in the README and submission form.
+- [x] Deploy a working public HTTPS instance with a fresh synthetic database, verify the landing page and readiness endpoint, and record the URL in the README. [Live demo](https://shannon-leasing-cruz-act.trycloudflare.com)
+- [ ] Enter the live HTTPS URL in the competition submission form.
 - [ ] Record and upload a public or reviewer-accessible walkthrough of **two minutes or less**. Confirm final duration and permissions. Use [DEMO_SCRIPT.md](DEMO_SCRIPT.md).
 - [x] Prepare the presentation deck in PDF or PPTX format. [PDF deck](docs/Awaz-e-Sehat.pdf)
 

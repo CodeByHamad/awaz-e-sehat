@@ -3,7 +3,9 @@
 Awaz-e-Sehat is an English and Urdu health information and recordkeeping prototype. It helps people organize symptom reports, bring useful context to a care visit, and keep track of what happens afterward. The interface accommodates desktop and mobile screens, and the consultation recognizes selected English, Urdu, and Roman Urdu symptom phrases.
 
 **Submission status**  
-Source repository: [CodeByHamad/awaz-e-sehat](https://github.com/CodeByHamad/awaz-e-sehat). The live deployment URL is pending. The local demo runs at http://127.0.0.1:8000 after startup. The [submission checklist](SUBMISSION_CHECKLIST.md) records the remaining requirements. The [presentation deck](docs/Awaz-e-Sehat.pdf) and [two-minute walkthrough script](DEMO_SCRIPT.md) are in this repository.
+[Source repository](https://github.com/CodeByHamad/awaz-e-sehat) · [Live HTTPS hackathon demo](https://shannon-leasing-cruz-act.trycloudflare.com) · [Submission checklist](SUBMISSION_CHECKLIST.md) · [Presentation deck](docs/Awaz-e-Sehat.pdf) · [Two-minute walkthrough script](DEMO_SCRIPT.md)
+
+The local development server runs at `http://127.0.0.1:8000`. Use fictional patient information in the public demo.
 
 ## Problem and approach
 
@@ -110,6 +112,12 @@ Copy [.env.example](.env.example) and edit your local copy. Use one SQLite datab
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google login. Register `PUBLIC_APP_URL` plus `/api/v1/auth/social/google/callback` in the provider console. |
 | `APPLE_SERVICES_ID`, `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Apple login. Register `PUBLIC_APP_URL` plus `/api/v1/auth/social/apple/callback`. The signing key can use literal or escaped newlines. |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_SSL` | Password-reset email transport. SMTP uses STARTTLS unless implicit TLS is selected. |
+
+### Live hackathon deployment
+
+The public demo uses a free Cloudflare Quick Tunnel over HTTP/2. It forwards HTTPS requests to a separate FastAPI process on Windows at `127.0.0.1:8003`, where FastAPI serves both the built React frontend and API. This instance uses a fresh synthetic SQLite database, secure session cookies, and the exact public HTTPS origin. API documentation routes are hidden, upload size and frequency are limited, and credential-backed AI, search, social sign-in and email are disabled. Consultation and planning use the application's local rules.
+
+Keep the Windows host awake and online with the demo FastAPI and `cloudflared` processes running. Quick Tunnels are temporary and a new tunnel session generates a new hostname. After starting a replacement tunnel, set `PUBLIC_APP_URL` and `ALLOWED_ORIGINS` to the new HTTPS origin, confirm the demo still uses its separate synthetic database, verify `/ready` and the landing page, and update the links in this README and the submission form. [Cloudflare Quick Tunnel documentation](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)
 
 ### Production deployment
 
